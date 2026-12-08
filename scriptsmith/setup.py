@@ -14,7 +14,6 @@ def save_config(url, key):
         config = {
             "SUPABASE_URL": url,
             "SUPABASE_KEY": key,
-            # "AMAZON_Q_BUILDER_ID": builder_id
         }
         with open(CONFIG_FILE, "w") as f:
             json.dump(config, f, indent=4)
@@ -70,7 +69,6 @@ def setup_scriptsmith():
     print("\n🔧 ScriptSmith Setup\n")
     url = input("Enter your Supabase URL: ").strip()
     key = input("Enter your Supabase Key: ").strip()
-    # builder_id = input("Enter your Amazon Q Builder ID: ").strip()
 
     # Save the configuration
     save_config(url, key)

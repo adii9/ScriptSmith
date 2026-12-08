@@ -8,7 +8,7 @@ ScriptSmith is an open-source Python tool designed to automate the creation and 
 - **Task Scheduling**: Schedule tasks using cron syntax for automation.
 - **Amazon Q Integration**: Use Amazon Q to generate scripts based on task descriptions.
 - **Log Management**: Store logs of task executions and generated scripts in Supabase.
-- **Interactive Setup**: Easily configure Supabase database and Amazon Q Builder ID.
+- **Interactive Setup**: Configure Supabase and sign in to Amazon Q (free Builder ID) in one step.
 
 ## Table of Contents
 
@@ -52,7 +52,7 @@ After installation, you can use **ScriptSmith** directly from the command line.
 
 ### Setup ScriptSmith
 
-To configure **ScriptSmith**, run the setup command, which will prompt you to enter your Supabase credentials and Amazon Q Builder ID:
+To configure **ScriptSmith**, run the setup command, which prompts for your Supabase credentials, installs the Amazon Q CLI if needed and signs you in:
 
 ```bash
 scriptsmith setup
@@ -61,7 +61,6 @@ scriptsmith setup
 You will need to provide the following information during setup:
 - **Supabase URL**: The URL of your Supabase project.
 - **Supabase Key**: The key to authenticate with Supabase.
-- **Amazon Q Builder ID**: Your Amazon Q Builder ID for script generation.
 
 ### Create a Task
 
@@ -104,7 +103,6 @@ For **ScriptSmith** to work, you need to configure the following environment var
 ```env
 SUPABASE_URL=<your_supabase_url>
 SUPABASE_KEY=<your_supabase_key>
-AMAZON_Q_BUILDER_ID=<your_amazon_q_builder_id>
 ```
 
 ### Configuring ScriptSmith
@@ -128,8 +126,8 @@ If you want to contribute to **ScriptSmith** or modify the code, follow these st
 Clone the repository to your local machine:
 
 ```bash
-git clone https://github.com/yourusername/scriptsmith.git
-cd scriptsmith
+git clone https://github.com/adii9/ScriptSmith.git
+cd ScriptSmith
 ```
 
 ### Install Development Dependencies
@@ -138,14 +136,6 @@ Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
-```
-
-### Running the Tests
-
-To ensure everything works as expected, you can run the tests using `pytest`:
-
-```bash
-pytest
 ```
 
 ### Build the Package
@@ -176,6 +166,6 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## Contributing
 
-We welcome contributions! If you'd like to contribute, open an issue or submit a pull request. Before submitting a pull request, please ensure you've followed the development guidelines and run the tests.
+We welcome contributions! If you'd like to contribute, open an issue or submit a pull request. 
 
 ---

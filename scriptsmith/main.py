@@ -1,5 +1,4 @@
 import os
-import pdb
 import sys
 import json
 import subprocess
@@ -25,20 +24,6 @@ def show_spinner(message="Running..."):
 
 stop_spinner = threading.Event()
 spinner_thread = threading.Thread(target=show_spinner)
-
-# Supabase client initialization
-# SUPABASE_URL = os.environ.get("SUPABASE_URL")
-# SUPABASE_KEY = os.environ.get("SUPABASE_KEY")
-
-
-
-# If no credentials are found, exit
-# if not SUPABASE_URL or not SUPABASE_KEY:
-#     print("Error: SUPABASE_URL and SUPABASE_KEY must be set in a .env file.")
-#     sys.exit(1)
-
-# # Create the Supabase client using the credentials from .env
-# supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 @click.group()
 def cli():
@@ -69,7 +54,6 @@ def create_task(description, schedule):
     try:
         response = supabase.table("tasks").insert(task).execute()
 
-        # import pdb; pdb.set_trace()
     except Exception as e:
         print(f"Error during task creation: {e}")
         sys.exit(1)
@@ -161,23 +145,6 @@ def run_task(task_id):
         stop_spinner.set()
         spinner_thread.join()
 
-
-    # try:
-    # # Load configuration to get the Builder ID
-    #     config = load_config()
-    #     builder_id = config.get("AMAZON_Q_BUILDER_ID")
-
-    #     if not builder_id:
-    #         print("❌ Builder ID not found in configuration. Run 'scriptsmith setup' to initialize.")
-    #         sys.exit(1)
-
-    #     # Run the Amazon Q command with the Builder ID
-    #     command = f"q chat --trust-all-tools --no-interactive --builder-id {shlex.quote(builder_id)} -- {shlex.quote(prompt)}"
-    #     result = subprocess.run(command, shell=True, capture_output=True, text=True)
-    # finally:
-    #     # Stop the spinner
-    #     stop_spinner.set()
-    #     spinner_thread.join()
 
     # Process the result
     if result.returncode != 0:
